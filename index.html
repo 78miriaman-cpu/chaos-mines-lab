@@ -1,177 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#210b14">
-<title>MINES MATHEMATICAL — Chaos Theory Engine</title>
-<style>
-:root{color-scheme:dark;--bg:#10070c;--panel:#1c0d15;--panel2:#29111d;--line:#512638;--wine:#7b1e3b;--wine2:#a52b50;--rose:#e16a88;--text:#fff1f4;--muted:#b99aa5;--gold:#e6bd83;--safe:#285c4c;--danger:#c94d65}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#542037 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 13px 38px}
-main{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:11px;letter-spacing:.2em;color:var(--rose);font-weight:800}.demo{font-size:10px;letter-spacing:.12em;border:1px solid #85405a;color:#f3b5c5;border-radius:99px;padding:5px 9px}
-h1{font-size:clamp(27px,6vw,39px);letter-spacing:.035em;margin:12px 0 2px}.sub{color:var(--muted);font-size:12px;letter-spacing:.14em}
-.panel{background:linear-gradient(145deg,#28121d,#1a0b13);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 12px 30px #0004}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}.panel h2{font-size:13px;letter-spacing:.12em;margin:0;color:#f2c4d0}
-.balance{font-size:clamp(22px,5vw,30px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold)}.unit{font-size:11px;color:var(--muted);font-weight:600}
-label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}input,select,button{width:100%;font:inherit;border-radius:10px;padding:11px 12px;color:var(--text);background:#130910;border:1px solid #653047}
-input:focus,select:focus{outline:2px solid var(--rose);outline-offset:1px}.config{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{border:0;background:linear-gradient(135deg,#a72b50,#711b39);font-weight:800;cursor:pointer;box-shadow:0 5px 16px #8e244344}.secondary{background:#351522;border-color:#71344b;cursor:pointer;font-weight:700}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
-.formula{font:600 20px Georgia,serif;text-align:center;background:#140910;border:1px solid #512638;border-radius:11px;padding:12px;color:#f5c4d1}.engine{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.datum{background:#160a11;border:1px solid #432031;border-radius:10px;padding:10px}.datum span{display:block;color:var(--muted);font-size:11px}.datum strong{display:block;margin-top:3px;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.board-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:440px;margin:15px auto 5px}.tile{aspect-ratio:1;border:1px solid #784056;border-radius:12px;background:linear-gradient(145deg,#552039,#351323);box-shadow:inset 0 1px #ffffff12,0 4px 10px #0003;color:#f7d9e1;font-size:clamp(17px,4vw,23px);font-weight:800;cursor:pointer;display:grid;place-items:center;transition:transform .12s,border-color .12s}.tile:not(:disabled):active{transform:scale(.95)}.tile:disabled{cursor:default;opacity:1}.tile.safe{background:linear-gradient(145deg,#28614f,#183d34);border-color:#4c9c7e;color:#b7f3d9}.tile.mine{background:linear-gradient(145deg,#a92e4d,#64172e);border-color:#ef829b;color:white}.tile.hidden{color:#d58ba0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#150a11;border:1px solid #482235;border-radius:11px;padding:11px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:20px;font-variant-numeric:tabular-nums}.status{min-height:22px;color:#e9b4c3;font-size:12px;margin:11px 0 0}.small{font-size:11px;color:var(--muted)}.math-details{margin-top:10px}.math-details summary{cursor:pointer;color:#e8aabd;font-size:12px}.math-table-wrap{overflow:auto;margin-top:9px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px;border-bottom:1px solid #432031;text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted)}.mine-text{color:#ff9caf;font-weight:700}.safe-text{color:#9de4c4;font-weight:700}
-@media(max-width:520px){body{padding:15px 10px 30px}.panel{padding:13px}.board{gap:6px}.tile{border-radius:9px}.config{gap:9px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071016">
+  <title>Chaos Mines Lab</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071016;--panel:#101d25;--panel2:#142630;--line:#263b46;--text:#edf7f7;--muted:#91a7ad;--accent:#16c6b3;--accent2:#087f75;--mine:#f06b75}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -15%,#16404a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:22px 14px 40px}
+    main{max-width:920px;margin:auto}.eyebrow{color:var(--accent);font-weight:750;letter-spacing:.13em;font-size:11px;text-transform:uppercase}
+    h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:8px 0}.intro{color:var(--muted);max-width:680px;margin:10px 0 22px}
+    .panel{background:linear-gradient(145deg,#12232c,#0d1920);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 12px 35px #0003}
+    .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+    input,select,button{font:inherit;border-radius:11px;border:1px solid var(--line);padding:11px 12px;width:100%;background:#08141a;color:var(--text)}
+    input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}button{cursor:pointer;font-weight:700;background:var(--accent);color:#04201e;border:0}button.secondary{background:#1b3039;color:var(--text);border:1px solid #35505a}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;min-width:145px}
+    .formula{padding:13px;border-radius:12px;background:#07141a;border:1px solid var(--line);font:600 18px Georgia,serif;text-align:center;color:#c5fff4}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.pill{background:#1a3039;border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:#c3d5d9;font-size:12px}
+    .board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:430px;margin:15px auto}.tile{aspect-ratio:1;border-radius:12px;border:1px solid #35505a;background:linear-gradient(145deg,#1c3540,#12242c);display:grid;place-items:center;font-size:20px;font-weight:800;color:#b5d0d2}
+    .tile.mine{background:#45232b;border-color:#a64c5b;color:#ff9ca5}.tile.safe{background:#123a38;border-color:#1b8176;color:#82f1dc}
+    .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}th:first-child,td:first-child{text-align:left}.tag{color:var(--mine);font-weight:700}.small{color:var(--muted);font-size:12px}.section-title{font-size:17px;margin:0 0 5px}.status{color:var(--accent);font-size:13px;min-height:20px}
+    @media(max-width:620px){.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:1/-1}.panel{padding:14px}.board{gap:6px}.tile{border-radius:9px}}
+  </style>
 </head>
 <body>
 <main>
-<header>
- <div class="top"><div class="brand">CHAOS THEORY ENGINE</div><div class="demo">DEMO · VIRTUAL CREDITS</div></div>
- <h1>MINES MATHEMATICAL</h1><div class="sub">A LOGISTIC MAP EXPERIMENT</div>
-</header>
-<section class="panel">
- <div class="panel-head"><h2>GAME BALANCE</h2><span class="unit">VIRTUAL CREDITS</span></div>
- <div class="balance" id="balance">526,967.00 <span class="unit">credits</span></div>
-</section>
-<section class="panel">
- <div class="panel-head"><h2>GAME CONFIGURATION</h2></div>
- <div class="config">
-  <div><label for="bet">Bet amount</label><input id="bet" type="number" min="1" step="0.01" value="10.00"></div>
-  <div><label for="mineCount">Number of mines</label><select id="mineCount"><option value="3" selected>3 mines</option><option value="4">4 mines</option><option value="5">5 mines</option><option value="6">6 mines</option><option value="7">7 mines</option><option value="8">8 mines</option><option value="9">9 mines</option><option value="10">10 mines</option><option value="12">12 mines</option><option value="15">15 mines</option><option value="20">20 mines</option><option value="24">24 mines</option></select></div>
- </div>
- <button class="primary" id="start" style="margin-top:13px">Generate mathematical board</button>
-</section>
-<section class="panel">
- <div class="panel-head"><h2>MATHEMATICAL ENGINE</h2><span class="unit">LOGISTIC MAP</span></div>
- <div class="formula">xₙ₊₁ = r xₙ (1 − xₙ)</div>
- <div class="engine">
-  <div class="datum"><span>Starting seed (x₀)</span><strong id="seedOut">Waiting</strong></div>
-  <div class="datum"><span>Growth parameter (r)</span><strong id="rOut">Waiting</strong></div>
- </div>
- <p class="small" id="engineNote">A new seed and growth parameter are generated for every new round.</p>
-</section>
-<section class="panel">
- <div class="panel-head"><h2>YOUR MINES BOARD</h2><span class="unit" id="revealed">0 safe tiles revealed</span></div>
- <div class="board" id="board" aria-label="Mines game board"></div>
- <div class="stats">
-  <div class="stat"><span>MULTIPLIER</span><strong id="multiplier">1.00x</strong></div>
-  <div class="stat"><span>POTENTIAL PAYOUT</span><strong id="payout">10.00</strong></div>
- </div>
- <div class="actions"><button class="secondary" id="cashout" disabled>Cash out</button><button class="secondary" id="newRound" disabled>New round</button></div>
- <p class="status" id="status" aria-live="polite">Configure your game and start a round.</p>
-</section>
-<section class="panel">
- <details class="math-details" id="mathDetails">
-  <summary>Mathematical calculations</summary>
-  <p class="small">The engine calculates 25 logistic-map values. The positions containing the lowest values are designated as mines. The same seed and r always reproduce the same board.</p>
-  <div class="math-table-wrap"><table><thead><tr><th>Tile</th><th>Generated value</th><th>Classification</th></tr></thead><tbody id="mathRows"><tr><td colspan="3" class="small">Start a round to generate values.</td></tr></tbody></table></div>
- </details>
-</section>
-<p class="small">Educational simulation · Virtual credits only · Not a real-money game or a provably fair gambling system. The logistic map is deterministic once its seed and parameter are set; it does not guarantee unpredictable or fair outcomes.</p>
+  <div class="eyebrow">Interactive mathematics experiment</div>
+  <h1>Chaos Mines Lab</h1>
+  <p class="intro">Explore how the logistic map creates a sequence of numbers and how those numbers can be used to select mine locations on a 5 × 5 board. This is an educational simulation, not a prediction tool.</p>
+  <section class="panel">
+    <h2 class="section-title">Experiment controls</h2>
+    <div class="controls">
+      <div class="field"><label for="seed">Starting seed (x₀)</label><input id="seed" type="number" min="0.000001" max="0.999999" step="any" value="0.41721"></div>
+      <div class="field"><label for="r">Growth parameter (r)</label><input id="r" type="number" min="0" max="4" step="any" value="3.91"></div>
+      <div class="field"><label for="mines">Number of mines</label><select id="mines"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></div>
+    </div>
+    <div class="actions"><button id="calculate">Generate board</button><button class="secondary" id="random">Random seed + r</button><button class="secondary" id="again">Try another seed</button></div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">The logistic map</h2>
+    <div class="formula">xₙ₊₁ = r × xₙ × (1 − xₙ)</div>
+    <p class="small">Each new value is calculated from the previous value. For many r values near 4, the sequence is highly sensitive to its starting seed. The board below places mines in the positions with the smallest generated values.</p>
+    <div class="meta"><span class="pill" id="seedOut">Seed: —</span><span class="pill" id="rOut">r: —</span><span class="pill" id="mineOut">Mines: —</span></div>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">Generated 5 × 5 board</h2>
+    <p class="small">Mine positions are calculated from the current sequence, not chosen by a conventional random shuffle.</p>
+    <div class="board" id="board" aria-label="Generated five by five board"></div>
+    <p class="small" id="explanation"></p>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">Logistic map sequence</h2>
+    <p class="small">The 25 values are listed in board order. “Mine” marks the values selected for mine positions.</p>
+    <div class="table-wrap"><table><thead><tr><th>Tile</th><th>Iteration</th><th>Value (xₙ)</th><th>Result</th></tr></thead><tbody id="sequence"></tbody></table></div>
+  </section>
+  <p class="small">Note: chaotic does not mean truly random. Given the same seed, r and calculation rules, this experiment always produces the same board.</p>
 </main>
 <script>
 (() => {
- const $ = id => document.getElementById(id);
- const INITIAL_BALANCE = 526967;
- let balance = INITIAL_BALANCE, round = null, revealedSafe = 0, active = false, finished = true;
- const money = n => Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
- function randomUnit(){
-   const data = new Uint32Array(1);
-   if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(data);
-   else data[0] = Math.floor(Math.random()*4294967296);
-   return (data[0]+1)/4294967297;
- }
- function logistic(seed,r){
-   let x=seed; const values=[];
-   for(let i=0;i<25;i++){x=r*x*(1-x);values.push(x);}
-   return values;
- }
- function updateBalance(){ $("balance").innerHTML = money(balance)+' <span class="unit">credits</span>'; }
- function currentMultiplier(){
-   if(!round || revealedSafe===0) return 1;
-   let probability=1;
-   for(let i=0;i<revealedSafe;i++) probability *= (25-round.mineCount-i)/(25-i);
-   return probability>0 ? 0.97/probability : 0;
- }
- function updateStats(){
-   const multiplier=currentMultiplier();
-   $("revealed").textContent = revealedSafe+" safe tiles revealed";
-   $("multiplier").textContent = multiplier.toFixed(2)+"x";
-   $("payout").textContent = money(round ? round.bet*multiplier : Number($("bet").value)||0);
-   $("cashout").disabled = !active || revealedSafe===0;
-   $("newRound").disabled = active;
- }
- function renderBoard(showAll=false){
-   $("board").innerHTML="";
-   if(!round){for(let i=0;i<25;i++){const b=document.createElement("button");b.className="tile hidden";b.textContent="";b.disabled=true;$("board").appendChild(b);}return;}
-   for(let i=0;i<25;i++){
-     const b=document.createElement("button");
-     const isMine=round.mines.has(i), wasRevealed=round.opened.has(i);
-     b.className="tile"+(wasRevealed?(isMine?" mine":" safe"):" hidden");
-     if(wasRevealed) b.textContent=isMine?"✦":"✓";
-     else if(showAll) {b.className="tile "+(isMine?"mine":"safe");b.textContent=isMine?"✦":"·";}
-     else b.textContent="";
-     b.disabled=!active || wasRevealed || showAll;
-     b.setAttribute("aria-label","Tile "+(i+1)+(wasRevealed?(isMine?", mine":", safe"):""));
-     b.addEventListener("click",()=>reveal(i));
-     $("board").appendChild(b);
-   }
- }
- function startRound(){
-   const bet=Number($("bet").value), mineCount=Number($("mineCount").value);
-   if(!Number.isFinite(bet)||bet<=0){$("status").textContent="Enter a bet amount greater than zero.";return;}
-   if(bet>balance){$("status").textContent="Your bet is higher than your available balance.";return;}
-   if(mineCount<3||mineCount>24){$("status").textContent="Choose at least 3 mines.";return;}
-   const seed=randomUnit(), r=3.57+randomUnit()*0.43;
-   const values=logistic(seed,r);
-   const mines=new Set(values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v).slice(0,mineCount).map(o=>o.i));
-   balance-=bet;revealedSafe=0;active=true;finished=false;
-   round={bet,mineCount,seed,r,values,mines,opened:new Set()};
-   $("seedOut").textContent=seed.toFixed(8);$("rOut").textContent=r.toFixed(8);
-   $("engineNote").textContent="Fresh parameters generated for this round. Select a tile to reveal it.";
-   $("status").textContent="Round active. Choose a tile carefully, or cash out after a safe reveal.";
-   $("mathRows").innerHTML="";
-   values.forEach((v,i)=>{const tr=document.createElement("tr");tr.innerHTML="<td>"+(i+1)+"</td><td>"+v.toFixed(10)+"</td><td class='"+(mines.has(i)?"mine-text":"safe-text")+"'>"+(mines.has(i)?"Mine":"Safe")+"</td>";$("mathRows").appendChild(tr);});
-   updateBalance();renderBoard();updateStats();
-   $("start").disabled=true;$("bet").disabled=true;$("mineCount").disabled=true;$("newRound").disabled=true;
- }
- function reveal(index){
-   if(!active||round.opened.has(index))return;
-   round.opened.add(index);
-   if(round.mines.has(index)){
-     active=false;finished=true;renderBoard(true);
-     $("status").textContent="Mine hit. The round has ended and the bet was lost. Start a new round to play again.";
-     $("start").disabled=false;$("bet").disabled=false;$("mineCount").disabled=false;
-     $("cashout").disabled=true;$("newRound").disabled=false;
-   }else{
-     revealedSafe++;
-     renderBoard();$("status").textContent="Safe tile. You can continue or cash out now.";
-   }
-   updateStats();
- }
- function cashOut(){
-   if(!active||revealedSafe===0)return;
-   const winnings=round.bet*currentMultiplier();
-   balance+=winnings;active=false;finished=true;
-   $("status").textContent="Cashed out: "+money(winnings)+" credits returned to your balance.";
-   $("start").disabled=false;$("bet").disabled=false;$("mineCount").disabled=false;
-   $("cashout").disabled=true;$("newRound").disabled=false;
-   updateBalance();updateStats();
- }
- function resetForNext(){
-   if(active)return;
-   round=null;revealedSafe=0;finished=true;
-   $("seedOut").textContent="Waiting";$("rOut").textContent="Waiting";
-   $("engineNote").textContent="A new seed and growth parameter are generated for every new round.";
-   $("status").textContent="Configure your game and start a round.";
-   $("mathRows").innerHTML='<tr><td colspan="3" class="small">Start a round to generate values.</td></tr>';
-   $("start").disabled=false;$("bet").disabled=false;$("mineCount").disabled=false;
-   $("newRound").disabled=true;$("cashout").disabled=true;
-   renderBoard();updateStats();
- }
- $("start").addEventListener("click",startRound);
- $("cashout").addEventListener("click",cashOut);
- $("newRound").addEventListener("click",resetForNext);
- $("bet").addEventListener("input",()=>{if(!active){$("payout").textContent=money(Number($("bet").value)||0);}});
- updateBalance();renderBoard();updateStats();
+  const $ = id => document.getElementById(id);
+  const secureRandom = () => {
+    const a = new Uint32Array(1);
+    crypto.getRandomValues(a);
+    return (a[0] + 1) / 4294967297;
+  };
+  function logisticSequence(seed, r) {
+    const values = [];
+    let x = seed;
+    for (let i = 0; i < 25; i++) {
+      x = r * x * (1 - x);
+      values.push(x);
+    }
+    return values;
+  }
+  function generate() {
+    const seed = Number($("seed").value), r = Number($("r").value), mineCount = Number($("mines").value);
+    if (!Number.isFinite(seed) || seed <= 0 || seed >= 1) {
+      $("status").textContent = "Enter a seed greater than 0 and less than 1."; return;
+    }
+    if (!Number.isFinite(r) || r <= 0 || r > 4) {
+      $("status").textContent = "Enter a growth parameter greater than 0 and no more than 4."; return;
+    }
+    const values = logisticSequence(seed, r);
+    const mineIndices = new Set(values.map((value,index)=>({value,index})).sort((a,b)=>a.value-b.value).slice(0,mineCount).map(item=>item.index));
+    $("board").innerHTML = "";
+    $("sequence").innerHTML = "";
+    values.forEach((value,index) => {
+      const isMine = mineIndices.has(index);
+      const tile = document.createElement("div");
+      tile.className = "tile " + (isMine ? "mine" : "safe");
+      tile.textContent = isMine ? "✦" : String(index+1).padStart(2,"0");
+      tile.title = "Tile " + (index+1) + (isMine ? " — selected mine" : " — not selected as a mine");
+      $("board").appendChild(tile);
+      const tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + (index+1) + "</td><td>" + (index+1) + "</td><td>" + value.toFixed(8) + "</td><td class='" + (isMine ? "tag" : "") + "'>" + (isMine ? "Mine" : "Safe") + "</td>";
+      $("sequence").appendChild(tr);
+    });
+    $("seedOut").textContent = "Seed: " + seed.toFixed(6);
+    $("rOut").textContent = "r: " + r.toFixed(5);
+    $("mineOut").textContent = "Mines: " + mineCount;
+    $("explanation").textContent = "Selected mine tiles: " + [...mineIndices].sort((a,b)=>a-b).map(i=>i+1).join(", ") + ". These correspond to the " + mineCount + " smallest values in the sequence.";
+    $("status").textContent = "Board generated successfully.";
+  }
+  function randomize() {
+    $("seed").value = secureRandom().toFixed(8);
+    $("r").value = (3.57 + secureRandom() * 0.43).toFixed(5);
+    generate();
+  }
+  $("calculate").addEventListener("click", generate);
+  $("random").addEventListener("click", randomize);
+  $("again").addEventListener("click", randomize);
+  generate();
 })();
 </script>
 </body>
